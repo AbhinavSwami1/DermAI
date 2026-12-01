@@ -18,7 +18,7 @@ DermAI is an academic research prototype for skin-image analysis on PAD-UFES-20 
 | PDF, CSV, JSON report export | Implemented, demonstrated |
 | Case notes, follow-up date, history date filter, notifications | Implemented, API tested; UI demonstration pending |
 | Clinician and administrator dashboards | Implemented (role-protected, real counts); demonstrated for the Patient role (access denied) and the Administrator role |
-| Docker configuration | Written, not built or run |
+| Docker configuration | Built and run; upload, prediction, history, export and persistence verified inside the containers (`docs/DOCKER_DEPLOYMENT.md`) |
 | Severity / risk classification | Not implemented: dataset has no severity labels (section 6) |
 | Lesion detection / segmentation | Not implemented: dataset has image-level labels only (`docs/GRADCAM_LOCALIZATION_REPORT.md`) |
 
@@ -80,11 +80,10 @@ Not feasible with PAD-UFES-20: labels are disease names only, with no severity, 
 - Experiments are single runs with one seed on a small validation set; checkpoints are chosen by validation loss, which can pick an epoch with lower validation F1.
 
 ## 9. Unfinished work and blockers
-- Docker build and containerised workflow not executed (`docs/DOCKER_DEPLOYMENT.md`).
 - Manual reference labelling for quality validation not done.
 - Responsive layout (tablet/mobile) not systematically checked.
 - Screenshots and a demonstration recording must be captured from the running application and attached separately.
-- Not deployed to a public host; no HTTPS configured.
+- Not deployed to a public host; no HTTPS configured (Docker Compose verified locally only).
 
 
 ## 10. Design decisions (answers to the Milestone 3 questions)

@@ -47,16 +47,18 @@ Also copy `ml/checkpoints/` (not in Git) to a separate location. A volume is per
 - `/insights/model-metrics` reports "not available" in Docker unless `ml/outputs/mobilenet_v3_large_finetuned/test_metrics.json` is made available to the container.
 - Python/torch versions come from `backend/requirements.txt`; if the CPU wheel for the pinned torch version is unavailable, the build fails and the pin must be changed.
 
-## Verification record (fill in after running)
+## Verification record
+Verified on macOS with Docker Desktop (Engine 29.7.2) on 2026-12-01: backend image with CPU PyTorch, frontend image with nginx, PostgreSQL 16 with named volumes; checkpoint bind-mounted read-only.
+
 | Check | Expected | Result | Date | By |
 |---|---|---|---|---|
-| `docker compose build` | both images build | | | |
-| `docker compose ps` | db healthy, backend healthy, frontend up | | | |
-| Landing page at :8080 | loads | | | |
-| Register and log in | succeeds | | | |
-| Upload + prediction (real checkpoint) | real class and scores | | | |
-| `docker compose restart backend`, open history | record and image still present | | | |
-| `docker compose down` then `up`, open history | record and image still present | | | |
-| PDF/CSV/JSON export from saved record | matches record | | | |
-| Invalid file, oversized file | controlled error | | | |
-| Checkpoint missing (rename it) | controlled 503, no crash | | | |
+| `docker compose build` | both images build | Pass: both images built | 2026-12-01 | A. Swami |
+| `docker compose ps` | db healthy, backend healthy, frontend up | Pass: db healthy, backend healthy, frontend up; all migrations applied on an empty database | 2026-12-01 | A. Swami |
+| Landing page at :8080 | loads | Pass | 2026-12-01 | A. Swami |
+| Register and log in | succeeds | Pass | 2026-12-01 | A. Swami |
+| Upload + prediction (real checkpoint) | real class and scores | Pass | 2026-12-01 | A. Swami |
+| `docker compose restart backend`, open history | record and image still present | Pass | 2026-12-01 | A. Swami |
+| `docker compose down` then `up`, open history | record and image still present | Pass | 2026-12-01 | A. Swami |
+| PDF/CSV/JSON export from saved record | matches record | Pass | 2026-12-01 | A. Swami |
+| Invalid file, oversized file | controlled error | Invalid file: pass; oversized file not tested in Docker | 2026-12-01 | A. Swami |
+| Checkpoint missing (rename it) | controlled 503, no crash | Pass: controlled error | 2026-12-01 | A. Swami |

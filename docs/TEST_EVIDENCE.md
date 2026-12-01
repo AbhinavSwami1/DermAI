@@ -39,4 +39,4 @@ Automated: `PYTHONPATH="$PWD:$PWD/backend" pytest -q backend/tests/` gave **96 p
 | Backend to model | manual real-checkpoint inference and Grad-CAM | Pass |
 | Backend to database | pytest against PostgreSQL | Pass |
 | Report from saved records | manual export from history records | Pass |
-| Operation inside Docker | configuration written, not run (`docs/DOCKER_DEPLOYMENT.md`) | Not run |
+| Operation inside Docker | build, startup, migrations and workflow run in containers (2026-12-01; checks: 1, 2, 3, 4, 5, 6, 7; `docs/DOCKER_DEPLOYMENT.md`) | Pass |
