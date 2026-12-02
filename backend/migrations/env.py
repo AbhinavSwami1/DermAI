@@ -5,7 +5,7 @@ from sqlalchemy import engine_from_config, pool
 from alembic import context
 
 from app.core.database import Base, engine
-import app.models  # Registers all seven SQLAlchemy models
+import app.models
 
 
 config = context.config
@@ -14,14 +14,12 @@ if config.config_file_name is not None:
     fileConfig(config.config_file_name)
 
 
-# Use the actual database URL from the application engine.
 database_url = engine.url.render_as_string(hide_password=False)
 config.set_main_option(
     "sqlalchemy.url",
     database_url.replace("%", "%%"),
 )
 
-# Metadata used by Alembic autogenerate.
 target_metadata = Base.metadata
 
 

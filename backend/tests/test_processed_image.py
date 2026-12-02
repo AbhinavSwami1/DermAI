@@ -31,7 +31,7 @@ def test_grayscale_and_alpha_become_rgb(mode):
 def test_exif_orientation_is_applied_once():
     image = Image.new("RGB", (40, 20), (10, 200, 10))
     exif = image.getexif()
-    exif[0x0112] = 6  # rotate 270 / swap width and height
+    exif[0x0112] = 6
     _, info = render_model_input(_encode(image, "JPEG", exif=exif))
     assert info["original_size"] == [20, 40]
 

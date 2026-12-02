@@ -21,10 +21,6 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 from app.core.database import Base
 
 
-# -------------------------
-# USERS
-# -------------------------
-
 class User(Base):
     __tablename__ = "users"
 
@@ -60,10 +56,6 @@ class User(Base):
     )
 
 
-# -------------------------
-# ROLES
-# -------------------------
-
 class Role(Base):
     __tablename__ = "roles"
 
@@ -81,10 +73,6 @@ class Role(Base):
         back_populates="role"
     )
 
-
-# -------------------------
-# USER ROLES
-# -------------------------
 
 class UserRole(Base):
     __tablename__ = "user_roles"
@@ -110,10 +98,6 @@ class UserRole(Base):
         back_populates="user_roles"
     )
 
-
-# -------------------------
-# CASES
-# -------------------------
 
 class Case(Base):
     __tablename__ = "cases"
@@ -151,10 +135,6 @@ class Case(Base):
         back_populates="case"
     )
 
-
-# -------------------------
-# IMAGES
-# -------------------------
 
 class Image(Base):
     __tablename__ = "images"
@@ -197,10 +177,6 @@ class Image(Base):
     )
 
 
-# -------------------------
-# MODEL VERSIONS
-# -------------------------
-
 class ModelVersion(Base):
     __tablename__ = "model_versions"
 
@@ -227,10 +203,6 @@ class ModelVersion(Base):
         back_populates="model_version"
     )
 
-
-# -------------------------
-# PREDICTIONS
-# -------------------------
 
 class Prediction(Base):
     __tablename__ = "predictions"
@@ -271,9 +243,6 @@ class Prediction(Base):
         back_populates="predictions"
     )
 
-# -------------------------
-# REFRESH TOKENS
-# -------------------------
 
 class RefreshToken(Base):
     __tablename__ = "refresh_tokens"
@@ -325,9 +294,6 @@ class RefreshToken(Base):
         nullable=True,
     )
 
-# -------------------------
-# IMAGE QUALITY ASSESSMENTS
-# -------------------------
 
 class ImageQualityAssessment(Base):
     __tablename__ = "image_quality_assessments"

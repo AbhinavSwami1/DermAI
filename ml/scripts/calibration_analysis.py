@@ -34,7 +34,7 @@ CHECKPOINT = ML_ROOT / "checkpoints" / "mobilenet" / "best_mobilenet_v3_large_fi
 OUT = ML_ROOT / "outputs" / "calibration"
 CLASS_NAMES = ["ACK", "BCC", "MEL", "NEV", "SCC", "SEK"]
 HIGH_CONF = 0.8
-AMBIGUOUS_MARGIN = 0.10  # top-1 minus top-2 score; reporting threshold only
+AMBIGUOUS_MARGIN = 0.10
 
 
 def get_logits(model, split, device):
@@ -67,7 +67,7 @@ def main():
     vl, vy, _ = get_logits(model, "validation", device)
     tl, ty, tdf = get_logits(model, "test", device)
 
-    T = fit_temperature(vl, vy)  # validation only
+    T = fit_temperature(vl, vy)
     res = {
         "checkpoint": str(CHECKPOINT.name), "n_val": int(len(vy)), "n_test": int(len(ty)),
         "fit_on": "validation only",

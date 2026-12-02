@@ -17,7 +17,6 @@ def create_mobilenet_model(pretrained=True):
         weights=weights
     )
 
-    # Replace the final classification layer
     input_features = model.classifier[3].in_features
 
     model.classifier[3] = nn.Linear(

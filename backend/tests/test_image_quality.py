@@ -38,7 +38,6 @@ def test_uniform_image_is_flagged_as_possibly_blurry():
 
     assert result["blur_score"] == 0
     assert "POSSIBLY_BLURRY" in result["quality_flags"]
-    # blur alone is a warning, not a block
     assert result["quality_status"] == "WARNING"
 
 

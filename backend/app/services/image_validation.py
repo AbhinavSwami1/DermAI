@@ -4,7 +4,7 @@ from PIL import Image, UnidentifiedImageError
 
 
 ALLOWED_FORMATS = {"JPEG", "PNG"}
-MAX_FILE_SIZE = 10 * 1024 * 1024  # 10 MB
+MAX_FILE_SIZE = 10 * 1024 * 1024
 MIN_IMAGE_WIDTH = 224
 MIN_IMAGE_HEIGHT = 224
 

@@ -37,10 +37,8 @@ transform = transforms.Compose([
     )
 ])
 
-# Load test metadata
 df = pd.read_csv(TEST_CSV)
 
-# Select one test image per class
 selected_rows = []
 
 for class_name in CLASS_NAMES:
@@ -49,7 +47,6 @@ for class_name in CLASS_NAMES:
     if not class_rows.empty:
         selected_rows.append(class_rows.iloc[0])
 
-# Load trained model
 model = create_mobilenet_model(pretrained=False)
 
 checkpoint = torch.load(
@@ -62,7 +59,6 @@ model.load_state_dict(checkpoint["model_state_dict"])
 model = model.to(DEVICE)
 model.eval()
 
-# Grad-CAM target layer
 gradcam = GradCAM(
     model=model,
     target_layer=model.features[-1]
@@ -87,7 +83,6 @@ for index, row in enumerate(selected_rows, start=1):
     original_image = Image.open(image_path).convert("RGB")
     input_tensor = transform(original_image).unsqueeze(0).to(DEVICE)
 
-    # Generate Grad-CAM
     heatmap, logits = gradcam.generate(input_tensor)
 
     probabilities = torch.softmax(logits, dim=1)[0]
@@ -96,14 +91,12 @@ for index, row in enumerate(selected_rows, start=1):
     predicted_label = CLASS_NAMES[predicted_index]
     confidence = float(probabilities[predicted_index].item())
 
-    # Resize heatmap to original image dimensions
     heatmap_image = Image.fromarray(
         np.uint8(heatmap * 255)
     ).resize(original_image.size)
 
     heatmap_array = np.asarray(heatmap_image) / 255.0
 
-    # Generate original + overlay comparison
     plt.figure(figsize=(10, 4))
 
     plt.subplot(1, 2, 1)
@@ -141,7 +134,6 @@ for index, row in enumerate(selected_rows, start=1):
 
 gradcam.close()
 
-# Save results
 results_df = pd.DataFrame(results)
 results_df.to_csv(
     OUTPUT_DIR / "gradcam_results.csv",

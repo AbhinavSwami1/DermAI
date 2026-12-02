@@ -21,10 +21,6 @@ from training.loss import calculate_class_weights, create_weighted_loss
 from training.trainer import train_one_epoch, validate_one_epoch
 
 
-# --------------------------------------------------
-# PATHS
-# --------------------------------------------------
-
 SPLIT_DIR = ML_ROOT / "datasets" / "splits" / "fold_1_train_val_test"
 IMAGE_DIR = ML_ROOT / "datasets" / "processed" / "pad_ufes_20"
 
@@ -40,10 +36,6 @@ FINETUNED_CHECKPOINT = (
 
 OUTPUT_DIR = ML_ROOT / "outputs" / "mobilenet_v3_large_finetuned"
 
-
-# --------------------------------------------------
-# CONFIGURATION
-# --------------------------------------------------
 
 SEED = 42
 BATCH_SIZE = 16
@@ -65,10 +57,6 @@ CLASS_TO_IDX = {
 UNFREEZE_FROM = 13
 
 
-# --------------------------------------------------
-# REPRODUCIBILITY
-# --------------------------------------------------
-
 def set_seed(seed):
 
     random.seed(seed)
@@ -89,10 +77,6 @@ def get_device():
 
     return torch.device("cpu")
 
-
-# --------------------------------------------------
-# DATA LOADING
-# --------------------------------------------------
 
 def load_split(filename):
 
@@ -121,10 +105,6 @@ def load_split(filename):
     return df
 
 
-# --------------------------------------------------
-# EARLY STOPPING
-# --------------------------------------------------
-
 class EarlyStopping:
 
     def __init__(self, patience=5):
@@ -148,10 +128,6 @@ class EarlyStopping:
 
         return self.counter >= self.patience
 
-
-# --------------------------------------------------
-# MAIN
-# --------------------------------------------------
 
 def main():
 
@@ -181,8 +157,6 @@ def main():
         exist_ok=True
     )
 
-    # Load train and validation only.
-    # Test dataset remains untouched.
 
     train_df = load_split("train.csv")
     val_df = load_split("validation.csv")
@@ -218,9 +192,6 @@ def main():
         pin_memory=False
     )
 
-    # --------------------------------------------------
-    # LOAD BASELINE MODEL
-    # --------------------------------------------------
 
     print("\nLoading baseline MobileNetV3-Large...")
 
@@ -241,19 +212,14 @@ def main():
     print("Baseline validation loss:",
           checkpoint["validation_loss"])
 
-    # --------------------------------------------------
-    # FREEZE AND UNFREEZE
-    # --------------------------------------------------
 
     for parameter in model.parameters():
         parameter.requires_grad = False
 
-    # Unfreeze last feature blocks.
     for block in model.features[UNFREEZE_FROM:]:
         for parameter in block.parameters():
             parameter.requires_grad = True
 
-    # Keep final classification layer trainable.
     for parameter in model.classifier[3].parameters():
         parameter.requires_grad = True
 
@@ -272,9 +238,6 @@ def main():
         sum(p.numel() for p in trainable_parameters)
     )
 
-    # --------------------------------------------------
-    # LOSS AND OPTIMIZER
-    # --------------------------------------------------
 
     class_weights = calculate_class_weights(
         train_df,
@@ -305,9 +268,6 @@ def main():
 
     history = []
 
-    # --------------------------------------------------
-    # TRAINING LOOP
-    # --------------------------------------------------
 
     for epoch in range(1, EPOCHS + 1):
 
@@ -383,9 +343,6 @@ def main():
             print("\nEarly stopping triggered.")
             break
 
-    # --------------------------------------------------
-    # SAVE TRAINING HISTORY
-    # --------------------------------------------------
 
     history_df = pd.DataFrame(history)
 
@@ -394,7 +351,6 @@ def main():
         index=False
     )
 
-    # Loss curve
     plt.figure(figsize=(9, 5))
 
     plt.plot(
@@ -424,7 +380,6 @@ def main():
 
     plt.close()
 
-    # Accuracy curve
     plt.figure(figsize=(9, 5))
 
     plt.plot(

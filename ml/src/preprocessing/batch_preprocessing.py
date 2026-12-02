@@ -34,11 +34,9 @@ def process_dataset(
 
     df = pd.read_csv(metadata_path)
 
-    # Limit images during testing
     if max_images is not None:
         df = df.head(max_images)
 
-    # Find images recursively in all subfolders
     image_index = {
         path.name: path
         for path in image_directory.rglob("*")

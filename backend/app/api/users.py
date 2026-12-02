@@ -13,7 +13,6 @@ from app.schemas import UserCreate, UserResponse
 router = APIRouter(prefix="/api/v1/users", tags=["Users"])
 
 
-# PUBLIC USER REGISTRATION
 @router.post(
     "/register",
     response_model=UserResponse,
@@ -34,12 +33,10 @@ def register_user(
         )
 
     try:
-        # Find the default Patient role
         patient_role = db.scalar(
             select(Role).where(Role.role_name == "Patient")
         )
 
-        # Create the role if it does not exist
         if patient_role is None:
             patient_role = Role(
                 role_name="Patient",
@@ -48,7 +45,6 @@ def register_user(
             db.add(patient_role)
             db.flush()
 
-        # Create the user
         new_user = User(
             email=user_data.email,
             password_hash=hash_password(user_data.password),
@@ -58,7 +54,6 @@ def register_user(
         db.add(new_user)
         db.flush()
 
-        # Assign Patient role
         user_role = UserRole(
             user_id=new_user.user_id,
             role_id=patient_role.role_id,
@@ -79,7 +74,6 @@ def register_user(
     return new_user
 
 
-# PROTECTED CURRENT USER PROFILE
 @router.get(
     "/me",
     response_model=UserResponse,

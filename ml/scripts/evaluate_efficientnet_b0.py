@@ -64,7 +64,6 @@ def main():
     device = get_device()
     print("Evaluation device:", device)
 
-    # Load validation split ONLY.
     df = pd.read_csv(SPLIT_DIR / "validation.csv")
 
     df["image_path"] = df["img_id"].apply(
@@ -95,7 +94,6 @@ def main():
         num_workers=0
     )
 
-    # Load EfficientNet-B0 model.
     model = create_efficientnet_b0(pretrained=False)
 
     checkpoint = torch.load(
@@ -135,7 +133,6 @@ def main():
                 predictions.cpu().numpy().tolist()
             )
 
-    # Metrics
     accuracy = accuracy_score(
         all_labels, all_predictions
     )
@@ -175,7 +172,6 @@ def main():
     print(f"Macro F1:        {f1_macro:.4f}")
     print(f"Weighted F1:     {f1_weighted:.4f}")
 
-    # Classification report
     print("\n========== CLASSIFICATION REPORT ==========")
 
     report = classification_report(
@@ -201,7 +197,6 @@ def main():
         OUTPUT_DIR / "validation_classification_report.csv"
     )
 
-    # Confusion matrix
     cm = confusion_matrix(
         all_labels,
         all_predictions,
@@ -232,7 +227,6 @@ def main():
 
     plt.close()
 
-    # Save predictions for error analysis.
     results = df[
         ["patient_id", "lesion_id", "img_id", "diagnostic"]
     ].copy()

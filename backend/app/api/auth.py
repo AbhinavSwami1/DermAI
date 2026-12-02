@@ -20,8 +20,6 @@ from app.services.refresh_token_service import (
 router = APIRouter(prefix="/api/v1/auth", tags=["Authentication"])
 
 
-# REFRESH TOKEN COOKIE CONFIGURATION
-
 REFRESH_COOKIE_NAME = "dermai_refresh_token"
 
 REFRESH_COOKIE_SECURE = (
@@ -56,8 +54,6 @@ def clear_refresh_cookie(response: Response) -> None:
         samesite="lax",
     )
 
-
-# LOGIN
 
 @router.post("/login", response_model=TokenResponse)
 @limiter.limit("5/minute")
@@ -105,8 +101,6 @@ def login(
     return TokenResponse(access_token=access_token)
 
 
-# REFRESH ACCESS TOKEN
-
 @router.post("/refresh", response_model=TokenResponse)
 def refresh_access_token(
     request: Request,
@@ -125,7 +119,6 @@ def refresh_access_token(
         result = rotate_refresh_token(db, raw_token)
 
         if result is None:
-            # Persist family revocation when a revoked token is reused.
             db.commit()
 
             raise HTTPException(
@@ -160,8 +153,6 @@ def refresh_access_token(
 
     return TokenResponse(access_token=access_token)
 
-
-# LOGOUT
 
 @router.post("/logout")
 def logout(

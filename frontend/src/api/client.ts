@@ -12,7 +12,6 @@ export function getAccessToken() {
   return accessToken;
 }
 
-// Restore access token using refresh cookie
 export async function refreshAccessToken(): Promise<boolean> {
   try {
     const response = await fetch(`${API_BASE_URL}/auth/refresh`, {
@@ -42,7 +41,6 @@ export async function refreshAccessToken(): Promise<boolean> {
   }
 }
 
-// Extract readable API error messages
 async function getErrorMessage(response: Response): Promise<string> {
   const errorBody = await response.json().catch(() => null);
 
@@ -65,7 +63,6 @@ async function getErrorMessage(response: Response): Promise<string> {
   return `API request failed (${response.status})`;
 }
 
-// Standard API request
 export async function apiRequest<T>(
   endpoint: string,
   options: RequestInit = {},
@@ -102,7 +99,6 @@ export async function apiRequest<T>(
   return response.json() as Promise<T>;
 }
 
-// API request for binary responses such as Grad-CAM images
 export async function apiRequestBlob(endpoint: string): Promise<Blob> {
   const headers = new Headers();
 
@@ -124,7 +120,6 @@ export async function apiRequestBlob(endpoint: string): Promise<Blob> {
   return response.blob();
 }
 
-// Authenticated GET returning a Blob (images, report downloads)
 export async function apiGetBlob(endpoint: string): Promise<Blob> {
   const headers = new Headers();
 

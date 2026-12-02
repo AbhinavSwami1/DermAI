@@ -3,11 +3,9 @@ import torch.nn as nn
 
 
 def freeze_backbone(model):
-    # Freeze all model parameters
     for param in model.parameters():
         param.requires_grad = False
 
-    # Unfreeze final classification layer
     for param in model.classifier[3].parameters():
         param.requires_grad = True
 
@@ -25,7 +23,6 @@ def train_one_epoch(model, loader, criterion, optimizer, device):
 
     model.train()
 
-    # Keep frozen feature extractor in evaluation mode
     model.features.eval()
 
     running_loss = 0.0

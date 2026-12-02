@@ -10,7 +10,6 @@ from app.models import Case, Image as ImageModel, ImageQualityAssessment, ModelV
 
 router = APIRouter(prefix="/api/v1/dashboard", tags=["Dashboards"])
 
-# Display-only heuristic for "score below threshold"; NOT a clinical rule.
 LOW_SCORE_THRESHOLD = 0.5
 
 

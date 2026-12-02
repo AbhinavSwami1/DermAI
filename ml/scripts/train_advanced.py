@@ -27,8 +27,8 @@ from torch.utils.data import DataLoader
 
 ML_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ML_ROOT / "src"))
-from data.augmentations import eval_transform, train_transform  # noqa: E402
-from data.dataset import DermAIDataset  # noqa: E402
+from data.augmentations import eval_transform, train_transform
+from data.dataset import DermAIDataset
 
 SPLIT_DIR = ML_ROOT / "datasets" / "splits" / "fold_1_train_val_test"
 IMAGE_DIR = ML_ROOT / "datasets" / "processed" / "pad_ufes_20"
@@ -135,7 +135,7 @@ def main():
 
     train_df, val_df = load_split("train"), load_split("validation")
     counts = train_df["label"].value_counts().reindex(range(len(CLASS_NAMES))).fillna(1).to_numpy()
-    weights = torch.tensor(len(train_df) / (len(CLASS_NAMES) * counts), dtype=torch.float32).to(device)  # train split only
+    weights = torch.tensor(len(train_df) / (len(CLASS_NAMES) * counts), dtype=torch.float32).to(device)
     criterion = nn.CrossEntropyLoss(weight=weights)
 
     train_loader = DataLoader(DermAIDataset(train_df, train_transform), batch_size=args.batch_size, shuffle=True)
@@ -182,7 +182,6 @@ def main():
             if bad >= args.patience:
                 print("Early stopping"); break
 
-    # final evaluation of the BEST checkpoint
     ck = torch.load(ck_path, map_location="cpu", weights_only=True)
     model.load_state_dict(ck["model_state_dict"]); model.to(device)
     vl, vy, _ = run_eval(model, val_loader, device, None, args.max_batches)

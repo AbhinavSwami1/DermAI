@@ -13,7 +13,7 @@ import torch
 from torch.utils.data import DataLoader
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import train_advanced as ta  # noqa: E402
+import train_advanced as ta
 
 
 def main():

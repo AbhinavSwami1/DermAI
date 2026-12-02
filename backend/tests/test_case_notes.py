@@ -1,7 +1,6 @@
 from uuid import uuid4
 
 
-
 def create_authenticated_user(client):
     unique_id = uuid4().hex
     body = {"email": f"{unique_id}@dermai.com", "password": "SecurePass@123"}

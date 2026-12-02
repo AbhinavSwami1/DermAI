@@ -4,7 +4,6 @@
   --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
   --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
 
-  /* Warm neutral scale (replaces the default cool slate) */
   --color-slate-50: #faf9f7;
   --color-slate-100: #f3f1ed;
   --color-slate-200: #e4e1db;
@@ -17,7 +16,6 @@
   --color-slate-900: #1b1a18;
   --color-stone-100: #f4f2ee;
 
-  /* Single accent: deep petrol */
   --color-cyan-50: #eef4f5;
   --color-cyan-100: #d8e6e8;
   --color-cyan-200: #b4cfd3;

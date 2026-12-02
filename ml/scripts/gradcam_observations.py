@@ -20,8 +20,8 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(ROOT / "backend"))
-from app.services.inference_service import CLASS_NAMES, MODEL_EXECUTION_LOCK, MODEL_VERSION, load_model, preprocess_image  # noqa: E402
-from ml.src.explainability.gradcam import GradCAM  # noqa: E402
+from app.services.inference_service import CLASS_NAMES, MODEL_EXECUTION_LOCK, MODEL_VERSION, load_model, preprocess_image
+from ml.src.explainability.gradcam import GradCAM
 
 ML = ROOT / "ml"
 
@@ -33,7 +33,7 @@ def heat_metrics(h):
     edge = np.minimum.reduce([yy, xx, size - 1 - yy, size - 1 - xx]) / size
     border = edge < 0.2
     total = h.sum() + 1e-12
-    border_ratio = (h[border].sum() / total) / border.mean()  # >1: more heat on the border than a uniform map
+    border_ratio = (h[border].sum() / total) / border.mean()
     peak = np.unravel_index(h.argmax(), h.shape)
     return {"border_ratio": float(border_ratio), "coverage_gt_0.5": float((h > 0.5).mean()),
             "max": float(h.max()), "std": float(h.std()), "peak_xy": (float(round(peak[1] / size, 2)), float(round(peak[0] / size, 2))),
@@ -62,7 +62,7 @@ def main():
         data = (Path(args.images_dir) / str(row["img_id"])).read_bytes()
         x = preprocess_image(data).to(device)
         with MODEL_EXECUTION_LOCK:
-            with torch.no_grad():  # before the hook exists
+            with torch.no_grad():
                 probs = torch.softmax(model(x), 1)[0].cpu().numpy()
             cam = GradCAM(model=model, target_layer=model.features[-1])
             try:

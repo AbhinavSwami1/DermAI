@@ -20,7 +20,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "backend"))
-from app.services import image_quality_service as qs  # noqa: E402
+from app.services import image_quality_service as qs
 
 ML = ROOT / "ml"
 OUT = ML / "outputs" / "quality_validation"

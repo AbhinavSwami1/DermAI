@@ -13,7 +13,6 @@ from app.schemas import RoleAssignmentRequest, UserRoleResponse
 router = APIRouter(prefix="/api/v1/roles", tags=["Role Management"])
 
 
-# GET CURRENT USER ROLES
 @router.get("/me", response_model=UserRoleResponse)
 def get_my_roles(
     current_user: User = Depends(get_current_user),
@@ -31,7 +30,6 @@ def get_my_roles(
     )
 
 
-# ADMINISTRATOR-ONLY ROLE ASSIGNMENT
 @router.post(
     "/users/{user_id}",
     response_model=UserRoleResponse,

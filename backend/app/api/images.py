@@ -75,7 +75,6 @@ def get_image_file(
     return Response(content=get_safe_image_bytes(record), media_type=record.mime_type)
 
 
-
 @router.get("/images/{image_id}/processed")
 def get_processed_image(
     image_id: UUID,

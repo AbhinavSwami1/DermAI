@@ -13,7 +13,6 @@ from app.schemas import CaseNotesUpdate, CaseResponse
 router = APIRouter(prefix="/api/v1", tags=["Cases"])
 
 
-# CREATE CASE — authenticated user only
 @router.post(
     "/cases",
     response_model=CaseResponse,
@@ -32,7 +31,6 @@ def create_case(
     return new_case
 
 
-# GET ALL CASES — own cases only
 @router.get(
     "/users/{owner_id}/cases",
     response_model=list[CaseResponse],
@@ -55,7 +53,6 @@ def get_user_cases(
     ).all()
 
 
-# GET SINGLE CASE — owner only
 @router.get(
     "/cases/{case_id}",
     response_model=CaseResponse,
@@ -81,7 +78,6 @@ def get_case(
     return case
 
 
-# UPDATE CLINICAL NOTES / FOLLOW-UP DATE — owner only
 @router.patch(
     "/cases/{case_id}/notes",
     response_model=CaseResponse,

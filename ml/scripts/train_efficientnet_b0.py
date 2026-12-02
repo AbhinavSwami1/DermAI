@@ -30,7 +30,6 @@ OUTPUT_DIR = ML_ROOT / "outputs" / "efficientnet_b0"
 CHECKPOINT_PATH = CHECKPOINT_DIR / "best_efficientnet_b0.pth"
 
 
-# Configuration
 SEED = 42
 NUM_CLASSES = 6
 BATCH_SIZE = 16
@@ -130,7 +129,6 @@ def main():
             "Move or rename it before starting a new run."
         )
 
-    # Load train and validation only.
     train_df = load_split("train.csv")
     val_df = load_split("validation.csv")
 
@@ -165,16 +163,13 @@ def main():
         pin_memory=False
     )
 
-    # Model
     print("\nLoading pretrained EfficientNet-B0...")
 
     model = create_efficientnet_b0(pretrained=True)
 
-    # Freeze the feature extractor.
     for parameter in model.parameters():
         parameter.requires_grad = False
 
-    # Train only the final classification layer.
     for parameter in model.classifier[1].parameters():
         parameter.requires_grad = True
 
@@ -191,7 +186,6 @@ def main():
         sum(p.numel() for p in trainable_parameters)
     )
 
-    # Loss and optimizer
     class_weights = calculate_class_weights(
         train_df,
         num_classes=NUM_CLASSES
@@ -219,7 +213,6 @@ def main():
         patience=PATIENCE
     )
 
-    # Training loop
     history = []
 
     for epoch in range(1, EPOCHS + 1):
@@ -266,7 +259,6 @@ def main():
             "learning_rate": current_lr
         })
 
-        # Save best checkpoint based on validation loss.
         improved = early_stopping.update(val_loss)
 
         if improved:
@@ -295,13 +287,11 @@ def main():
             print("\nEarly stopping triggered.")
             break
 
-    # Save training history.
     history_df = pd.DataFrame(history)
 
     history_csv = OUTPUT_DIR / "training_history.csv"
     history_df.to_csv(history_csv, index=False)
 
-    # Loss curve
     plt.figure(figsize=(9, 5))
     plt.plot(
         history_df["epoch"],
@@ -322,7 +312,6 @@ def main():
     plt.savefig(OUTPUT_DIR / "loss_curve.png", dpi=300)
     plt.close()
 
-    # Accuracy curve
     plt.figure(figsize=(9, 5))
     plt.plot(
         history_df["epoch"],

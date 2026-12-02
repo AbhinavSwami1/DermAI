@@ -12,7 +12,7 @@ from app.models import Case, Image as ImageModel, ImageQualityAssessment, Predic
 
 router = APIRouter(prefix="/api/v1/notifications", tags=["Notifications"])
 
-LOW_SCORE_THRESHOLD = 0.5  # display heuristic only, not a clinical rule
+LOW_SCORE_THRESHOLD = 0.5
 LEVEL_ORDER = {"medium": 0, "low": 1, "informational": 2}
 
 

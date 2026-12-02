@@ -194,10 +194,6 @@ def get_safe_image_bytes(image_record: ImageModel) -> bytes:
     return image_bytes
 
 
-# --------------------------------------------------
-# PREDICTION HISTORY
-# --------------------------------------------------
-
 @router.get(
     "/history",
     response_model=PredictionHistoryResponse,
@@ -316,10 +312,6 @@ def get_prediction_history(
     )
 
 
-# --------------------------------------------------
-# CREATE PREDICTION
-# --------------------------------------------------
-
 @router.post(
     "/{image_id}",
     response_model=PredictionResponse,
@@ -415,10 +407,6 @@ def create_prediction(
             detail="Unable to save prediction.",
         )
 
-
-# --------------------------------------------------
-# GRAD-CAM
-# --------------------------------------------------
 
 @router.post(
     "/{image_id}/gradcam",

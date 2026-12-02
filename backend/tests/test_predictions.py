@@ -86,9 +86,6 @@ def fake_prediction(image_bytes):
             "SEK": 0.10,
         },
     }
-# --------------------------------------------------
-# PREDICTION TESTS
-# --------------------------------------------------
 def test_successful_prediction_and_database_persistence(
     client,
     db_session,
@@ -327,9 +324,6 @@ def test_prediction_blocks_missing_quality_assessment(
         db_session.query(Prediction).count()
         == 0
     )
-# --------------------------------------------------
-# GRAD-CAM TESTS
-# --------------------------------------------------
 def test_gradcam_successful_png_response(
     client,
     db_session,
@@ -500,10 +494,6 @@ def test_gradcam_blocks_review_required_image(
     )
     assert gradcam_called is False
 
-
-# --------------------------------------------------
-# PREDICTION HISTORY TESTS
-# --------------------------------------------------
 
 def create_saved_test_prediction(
     client,
@@ -742,7 +732,6 @@ def test_prediction_allowed_after_quality_warning_acknowledged(
     assert response.status_code == 201
     assert calls == [1]
     assert db_session.query(Prediction).count() == 1
-
 
 
 def test_processed_image_endpoint_owner_only(client, db_session, tmp_path, monkeypatch):

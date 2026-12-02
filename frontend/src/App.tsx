@@ -64,7 +64,6 @@ const pageTitles: Record<ActiveView, [string, string]> = {
   insights: ["Research insights", "Saved evaluation results for the deployed model."],
 };
 
-
 const conditions = [
   { code: "ACK", name: "Actinic Keratosis", count: 845 },
   { code: "BCC", name: "Basal Cell Carcinoma", count: 730 },
@@ -103,7 +102,6 @@ function App() {
     useState<ImageQuality | null>(null);
   const [gradcamUrl, setGradcamUrl] = useState<string | null>(null);
 
-  // Restore existing session
   useEffect(() => {
     let mounted = true;
 
@@ -135,7 +133,6 @@ function App() {
     };
   }, []);
 
-  // Release temporary image URLs when the component unmounts
   useEffect(() => {
     return () => {
       if (previewUrl) URL.revokeObjectURL(previewUrl);
@@ -143,7 +140,6 @@ function App() {
     };
   }, [previewUrl, gradcamUrl]);
 
-  // Load real values for the dashboard
   useEffect(() => {
     if (!authenticated) return;
     apiRequest<{ full_name: string; email: string }>("/users/me").then(setCurrentUser).catch(() => {});
@@ -167,7 +163,6 @@ function App() {
     { label: "Model Version", value: insights?.model_version ?? "-", change: "Currently deployed model" },
   ];
 
-  // Navigation handler
   function handleNavigation(view: ActiveView, label?: string) {
     setActiveView(view);
 
@@ -180,7 +175,6 @@ function App() {
     }
   }
 
-  // Image selection
   function handleFileSelection(
     event: React.ChangeEvent<HTMLInputElement>,
   ) {
@@ -217,14 +211,12 @@ setGradcamError("");
     event.target.value = "";
   }
 
-  // Prediction + Grad-CAM stage for an already uploaded image
   async function runPrediction(imageId: string, acknowledge: boolean) {
     setPendingImageId(null);
     setProcessing(true);
     setUploadError("");
     setGradcamError("");
     try {
-    // Step 4: Run experimental prediction
     const predictionResult = await apiRequest<{
       prediction_id: string;
       predicted_label: string;
@@ -237,10 +229,8 @@ setGradcamError("");
       method: "POST",
     });
 
-    // Preserve successful prediction independently
     setPrediction(predictionResult);
 
-    // Step 5: Generate Grad-CAM independently
     try {
       const gradcamBlob = await apiRequestBlob(
         `/predictions/${imageId}/gradcam?acknowledge_quality_warning=${acknowledge}`,
@@ -266,7 +256,6 @@ setGradcamError("");
     }
   }
 
-  // Complete image analysis workflow
 async function handleAnalyze() {
   if (!selectedFile || processing) return;
 
@@ -282,12 +271,10 @@ async function handleAnalyze() {
   }
 
   try {
-    // Step 1: Create research case
     const newCase = await apiRequest<{ case_id: string }>("/cases", {
       method: "POST",
     });
 
-    // Step 2: Upload image
     const formData = new FormData();
     formData.append("case_id", newCase.case_id);
     formData.append("file", selectedFile);
@@ -300,14 +287,12 @@ async function handleAnalyze() {
       body: formData,
     });
 
-    // Step 3: Fetch image quality assessment
     const qualityResult = await apiRequest<ImageQuality>(
       `/images/${uploadedImage.image_id}/quality`,
     );
 
     setImageQuality(qualityResult);
 
-    // Step 4: a quality WARNING needs explicit user confirmation
     if (qualityResult.quality_status === "WARNING") {
       setPendingImageId(uploadedImage.image_id);
       return;
@@ -327,7 +312,6 @@ async function handleAnalyze() {
   }
 }
 
-  // Logout and revoke refresh token
   async function handleLogout() {
     if (loggingOut) return;
 
@@ -346,7 +330,6 @@ async function handleAnalyze() {
     }
   }
 
-  // Session restoration screen
   if (checkingSession) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-stone-100">
@@ -362,7 +345,6 @@ async function handleAnalyze() {
     );
   }
 
-  // Login screen
   if (!authenticated) {
     return (
       <Login onLoginSuccess={() => setAuthenticated(true)} />
@@ -406,9 +388,7 @@ async function handleAnalyze() {
         </div>
       </header>
 
-      {/* Main Content */}
       <main className="min-w-0">
-        {/* Page title */}
         <div className="border-b border-slate-200 bg-white">
           <div className="mx-auto max-w-6xl px-5 py-6 sm:px-8">
             <h1 className="text-2xl font-semibold text-slate-900">{pageTitles[activeView][0]}</h1>
@@ -417,7 +397,6 @@ async function handleAnalyze() {
         </div>
 
         <div className="mx-auto max-w-6xl space-y-8 px-5 py-8 sm:px-8">
-          {/* Analysis History */}
           {activeView === "history" && <PredictionHistory />}
 
           {activeView === "compare" && <CompareAnalyses />}
@@ -425,10 +404,8 @@ async function handleAnalyze() {
           {activeView === "users" && <UsersAdmin />}
           {activeView === "insights" && <ModelInsights />}
 
-          {/* Dashboard */}
           {activeView === "dashboard" && (
             <>
-              {/* Summary */}
               <section
                 aria-label="Summary"
                 className="grid gap-px overflow-hidden rounded-md border border-slate-200 bg-slate-200 sm:grid-cols-2 xl:grid-cols-4"
@@ -442,9 +419,7 @@ async function handleAnalyze() {
                 ))}
               </section>
 
-              {/* Analysis and Model Information */}
               <section className="grid gap-6 xl:grid-cols-5">
-                {/* Image Analysis */}
                 <div
                   id="new-analysis"
                   className="rounded-md border border-slate-200/70 bg-white p-6  xl:col-span-3"
@@ -555,7 +530,6 @@ async function handleAnalyze() {
                       </p>
                     )}
 
-                    {/* Image Quality Assessment */}
                     {imageQuality && (
                       <div className="mt-6 w-full rounded border border-slate-200 bg-slate-50 p-5 text-left">
                         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -654,7 +628,6 @@ async function handleAnalyze() {
                       </div>
                     )}
 
-                    {/* Experimental Prediction */}
                     {prediction && (
                       <div className="mt-6 w-full rounded border border-cyan-100 bg-white p-5 text-left">
                         <h4 className="font-bold text-slate-900">
@@ -728,7 +701,6 @@ async function handleAnalyze() {
 
                         <ProcessedImage key={prediction.prediction_id} imageId={prediction.image_id} />
 
-                        {/* Grad-CAM */}
                         {gradcamUrl && (
                           <div className="mt-6">
                             <h5 className="mb-3 text-sm font-semibold text-slate-800">
@@ -764,7 +736,6 @@ async function handleAnalyze() {
                   </div>
                 </div>
 
-                {/* Model Information */}
                 <div className="rounded-md border border-slate-200/70 bg-white p-6  xl:col-span-2">
                   <div className="mb-6 flex items-center justify-between">
                     <div>
@@ -809,7 +780,6 @@ async function handleAnalyze() {
                 </div>
               </section>
 
-              {/* Dataset Distribution */}
               <section className="rounded-md border border-slate-200/70 bg-white p-6 ">
                 <div className="mb-6 flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
                   <div>
@@ -856,7 +826,6 @@ async function handleAnalyze() {
                 </div>
               </section>
 
-              {/* Footer */}
               <footer className="flex flex-col gap-2 border-t border-slate-200 py-5 text-xs leading-5 text-slate-400 sm:flex-row sm:items-center sm:justify-between">
                 <span>
                   © 2026 DermAI · Academic Research Prototype

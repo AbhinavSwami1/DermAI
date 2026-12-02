@@ -14,8 +14,6 @@ from app.core.database import get_db
 from app.models import Role, User, UserRole
 
 
-# JWT CONFIGURATION
-
 ENV_FILE = Path(__file__).resolve().parents[2] / ".env"
 load_dotenv(ENV_FILE)
 
@@ -29,8 +27,6 @@ if not JWT_SECRET_KEY:
     raise RuntimeError("JWT_SECRET_KEY is missing from backend/.env")
 
 
-# JWT TOKEN GENERATION
-
 def create_access_token(user_id: UUID) -> str:
     now = datetime.now(timezone.utc)
 
@@ -38,7 +34,7 @@ def create_access_token(user_id: UUID) -> str:
         "sub": str(user_id),
         "exp": now + timedelta(minutes=ACCESS_TOKEN_EXPIRE_MINUTES),
         "iat": now,
-        "jti": str(uuid4()),  # Unique ID for every access token
+        "jti": str(uuid4()),
     }
 
     return jwt.encode(
@@ -48,8 +44,6 @@ def create_access_token(user_id: UUID) -> str:
     )
 
 
-# JWT TOKEN VERIFICATION
-
 def decode_access_token(token: str) -> dict:
     return jwt.decode(
         token,
@@ -57,8 +51,6 @@ def decode_access_token(token: str) -> dict:
         algorithms=[JWT_ALGORITHM],
     )
 
-
-# AUTHENTICATION
 
 bearer_scheme = HTTPBearer(auto_error=False)
 
@@ -93,8 +85,6 @@ def get_current_user(
 
     return user
 
-
-# ROLE-BASED AUTHORIZATION
 
 def require_roles(*allowed_roles: str):
 

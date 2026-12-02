@@ -115,7 +115,6 @@ export default function PredictionHistory() {
         )}
         <p className="text-[11px] text-slate-400">Dates use UTC day boundaries.</p>
       </div>
-      {/* Page heading */}
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
           <p className="text-xs font-semibold uppercase tracking-wider text-cyan-700">
@@ -144,7 +143,6 @@ export default function PredictionHistory() {
         </button>
       </div>
 
-      {/* Summary */}
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="rounded-md border border-slate-200 bg-white p-5">
           <div className="flex items-center justify-between">
@@ -173,7 +171,6 @@ export default function PredictionHistory() {
         </div>
       </div>
 
-      {/* Loading */}
       {loading && (
         <div className="rounded-md border border-slate-200 bg-white p-12 text-center">
           <RefreshCw
@@ -186,7 +183,6 @@ export default function PredictionHistory() {
         </div>
       )}
 
-      {/* Error */}
       {!loading && error && (
         <div className="rounded-md border border-red-200 bg-red-50 p-6">
           <div className="flex items-center gap-3 text-red-700">
@@ -209,7 +205,6 @@ export default function PredictionHistory() {
         </div>
       )}
 
-      {/* Empty state */}
       {!loading && !error && history?.items.length === 0 && (
         <div className="rounded-md border border-slate-200 bg-white px-6 py-16 text-center">
           <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-md bg-cyan-50 text-cyan-700">
@@ -227,7 +222,6 @@ export default function PredictionHistory() {
         </div>
       )}
 
-      {/* Prediction cards */}
       {!loading && !error && history && history.items.length > 0 && (
         <div className="space-y-4">
           {history.items.map((item) => (
@@ -274,7 +268,6 @@ export default function PredictionHistory() {
                 </div>
               </div>
 
-              {/* Model information */}
               <div className="mt-5 grid gap-3 border-t border-slate-100 pt-5 sm:grid-cols-3">
                 <div>
                   <p className="text-xs text-slate-400">
@@ -304,7 +297,6 @@ export default function PredictionHistory() {
                 </div>
               </div>
 
-              {/* Expandable class scores */}
               <details className="mt-5 border-t border-slate-100 pt-4">
                 <summary className="cursor-pointer text-sm font-semibold text-cyan-800 hover:text-cyan-600">
                   View all class scores
@@ -354,7 +346,6 @@ export default function PredictionHistory() {
         </div>
       )}
 
-      {/* Pagination */}
       {!loading && !error && history && history.total_pages > 1 && (
         <div className="flex flex-col justify-between gap-4 rounded-md border border-slate-200 bg-white p-4 sm:flex-row sm:items-center">
           <p className="text-sm text-slate-500">
@@ -387,7 +378,6 @@ export default function PredictionHistory() {
         </div>
       )}
 
-      {/* Disclaimer */}
       <div className="flex items-start gap-3 rounded-md border border-amber-200 bg-amber-50 p-5">
         <ShieldCheck className="mt-0.5 shrink-0 text-amber-700" size={20} />
 

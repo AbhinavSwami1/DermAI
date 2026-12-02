@@ -9,7 +9,6 @@ from app.services.refresh_token_service import create_refresh_token
 
 
 def test_refresh_token_persistence(client, db_session):
-    # Create a real user.
     response = client.post(
         "/api/v1/users/register",
         json={
@@ -26,7 +25,6 @@ def test_refresh_token_persistence(client, db_session):
     )
     assert user is not None
 
-    # Generate and persist a refresh token.
     raw_token, token_record = create_refresh_token(
         db_session,
         user.user_id,
@@ -138,7 +136,6 @@ def test_reuse_of_rotated_token_revokes_family(client, db_session):
         db_session, old_raw_token
     )
 
-    # Reuse the old, already-rotated token.
     result = rotate_refresh_token(db_session, old_raw_token)
 
     assert result is None
@@ -151,7 +148,6 @@ def test_login_sets_secure_refresh_cookie(client, db_session):
     email = "refresh-cookie@dermai.com"
     password = "SecurePass@123"
 
-    # Register user.
     registration = client.post(
         "/api/v1/users/register",
         json={
@@ -162,7 +158,6 @@ def test_login_sets_secure_refresh_cookie(client, db_session):
     )
     assert registration.status_code == 201
 
-    # Login.
     response = client.post(
         "/api/v1/auth/login",
         json={
@@ -175,7 +170,6 @@ def test_login_sets_secure_refresh_cookie(client, db_session):
     assert "access_token" in response.json()
     assert "refresh_token" not in response.json()
 
-    # Verify refresh cookie.
     cookie = response.cookies.get("dermai_refresh_token")
     assert cookie is not None
 
@@ -185,7 +179,6 @@ def test_login_sets_secure_refresh_cookie(client, db_session):
     assert "samesite=lax" in cookie_header
     assert "path=/api/v1/auth" in cookie_header
 
-    # Verify hashed token exists in the database.
     from app.core.refresh_tokens import hash_refresh_token
 
     stored_token = db_session.query(RefreshToken).filter_by(
@@ -307,11 +300,9 @@ def test_refresh_api_rejects_reused_token(client, db_session):
     old_token = login.cookies.get("dermai_refresh_token")
     assert old_token is not None
 
-    # First refresh rotates the token.
     first_refresh = client.post("/api/v1/auth/refresh")
     assert first_refresh.status_code == 200
 
-    # Replay the old token.
     replay = client.post(
         "/api/v1/auth/refresh",
         cookies={"dermai_refresh_token": old_token},
@@ -319,7 +310,6 @@ def test_refresh_api_rejects_reused_token(client, db_session):
 
     assert replay.status_code == 401
 
-    # The newly issued token must also be revoked.
     new_token = first_refresh.cookies.get("dermai_refresh_token")
 
     new_record = db_session.query(RefreshToken).filter_by(

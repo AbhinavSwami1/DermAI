@@ -9,7 +9,6 @@ from app.main import app
 from app import models as app_models
 from app.core.rate_limit import limiter
 
-# Use a separate PostgreSQL database for testing.
 TEST_DATABASE_URL = engine.url.set(database="derm_ai_test_db")
 
 test_engine = create_engine(

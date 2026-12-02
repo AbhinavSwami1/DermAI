@@ -14,11 +14,6 @@ from app.services.inference_service import (
 from ml.src.explainability.gradcam import GradCAM
 
 
-# The cached model is shared across requests. Serialize Grad-CAM
-# operations because the implementation stores activations on the
-# GradCAM instance and registers a temporary forward hook.
-
-
 def generate_gradcam(image_bytes: bytes) -> bytes:
     """
     Generate a research-only Grad-CAM PNG overlay.
@@ -45,7 +40,6 @@ def generate_gradcam(image_bytes: bytes) -> bytes:
             try:
                 model.zero_grad(set_to_none=True)
 
-                # Grad-CAM requires gradients, unlike normal inference.
                 with torch.enable_grad():
                     heatmap, _ = gradcam.generate(input_tensor)
 

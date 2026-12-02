@@ -5,10 +5,6 @@ from pydantic import BaseModel, ConfigDict, EmailStr, Field
 from typing import Literal
 
 
-# -------------------------
-# USER SCHEMAS
-# -------------------------
-
 class UserCreate(BaseModel):
     email: EmailStr
     password: str = Field(min_length=8, max_length=128)
@@ -24,10 +20,6 @@ class UserResponse(BaseModel):
     is_active: bool
     created_at: datetime
 
-
-# -------------------------
-# CASE SCHEMAS
-# -------------------------
 
 class CaseCreate(BaseModel):
     owner_id: UUID
@@ -74,9 +66,6 @@ class TokenResponse(BaseModel):
     access_token: str
     token_type: str = "bearer"
 
-# -------------------------
-# ROLE MANAGEMENT SCHEMAS
-# -------------------------
 
 class RoleAssignmentRequest(BaseModel):
     role_name: Literal[
@@ -100,9 +89,6 @@ class UserRoleResponse(BaseModel):
     user_id: UUID
     roles: list[str]
 
-# -------------------------
-# PREDICTION SCHEMAS
-# -------------------------
 
 class PredictionResponse(BaseModel):
     prediction_id: UUID
@@ -119,9 +105,6 @@ class PredictionResponse(BaseModel):
     disclaimer: str
     top_predictions: list[dict] | None = None
 
-# -------------------------
-# PREDICTION HISTORY SCHEMAS
-# -------------------------
 
 class PredictionHistoryItem(BaseModel):
     prediction_id: UUID

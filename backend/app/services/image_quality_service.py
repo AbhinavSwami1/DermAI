@@ -7,12 +7,8 @@ from PIL import Image, ImageOps, UnidentifiedImageError
 
 ALGORITHM_VERSION = "1.1.0"
 
-# Preliminary research heuristics; these are not clinical thresholds.
-# Lowered from 100 after threshold validation (docs/IMAGE_QUALITY_VALIDATION.md):
-# 100 flagged 26.7% of untouched images; 40 flagged 6.7% with equal synthetic-blur detection.
 MIN_BLUR_SCORE = 40.0
 
-# Flags that only produce a warning the user may acknowledge. All other flags block prediction.
 WARNING_ONLY_FLAGS = {"POSSIBLY_BLURRY"}
 
 

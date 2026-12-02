@@ -11,9 +11,6 @@ import torch.nn as nn
 from torch.utils.data import DataLoader
 from sklearn.metrics import accuracy_score
 
-# --------------------------------------------------
-# PROJECT PATHS
-# --------------------------------------------------
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 ML_ROOT = PROJECT_ROOT / "ml"
@@ -35,9 +32,6 @@ OUTPUT_DIR = ML_ROOT / "outputs" / "mobilenet_v3_large"
 
 CHECKPOINT_PATH = CHECKPOINT_DIR / "best_mobilenet_v3_large.pth"
 
-# --------------------------------------------------
-# CONFIGURATION
-# --------------------------------------------------
 
 SEED = 42
 NUM_CLASSES = 6
@@ -59,10 +53,6 @@ CLASS_TO_IDX = {
 }
 
 
-# --------------------------------------------------
-# REPRODUCIBILITY
-# --------------------------------------------------
-
 def set_seed(seed):
     random.seed(seed)
     np.random.seed(seed)
@@ -71,10 +61,6 @@ def set_seed(seed):
     if torch.cuda.is_available():
         torch.cuda.manual_seed_all(seed)
 
-
-# --------------------------------------------------
-# DEVICE
-# --------------------------------------------------
 
 def select_device():
     if torch.backends.mps.is_available():
@@ -85,10 +71,6 @@ def select_device():
 
     return torch.device("cpu")
 
-
-# --------------------------------------------------
-# LOAD DATA
-# --------------------------------------------------
 
 def load_split(filename):
     csv_path = SPLIT_DIR / filename
@@ -117,10 +99,6 @@ def load_split(filename):
     return df
 
 
-# --------------------------------------------------
-# EARLY STOPPING
-# --------------------------------------------------
-
 class EarlyStopping:
     def __init__(self, patience=5):
         self.patience = patience
@@ -138,10 +116,6 @@ class EarlyStopping:
         return self.counter >= self.patience
 
 
-# --------------------------------------------------
-# MAIN TRAINING
-# --------------------------------------------------
-
 def main():
 
     set_seed(SEED)
@@ -157,15 +131,12 @@ def main():
     CHECKPOINT_DIR.mkdir(parents=True, exist_ok=True)
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
-    # Prevent accidental overwriting of an earlier run.
     if CHECKPOINT_PATH.exists():
         raise FileExistsError(
             f"Checkpoint already exists: {CHECKPOINT_PATH}\n"
             "Move or rename it before starting a new run."
         )
 
-    # Load train and validation only.
-    # Test split is deliberately not loaded here.
     train_df = load_split("train.csv")
     val_df = load_split("validation.csv")
 
@@ -203,19 +174,14 @@ def main():
         pin_memory=False
     )
 
-    # --------------------------------------------------
-    # MODEL
-    # --------------------------------------------------
 
     print("\nLoading pretrained MobileNetV3-Large...")
 
     model = create_mobilenet_v3_large(pretrained=True)
 
-    # Freeze feature extractor.
     for parameter in model.parameters():
         parameter.requires_grad = False
 
-    # Train final classification layer.
     for parameter in model.classifier[3].parameters():
         parameter.requires_grad = True
 
@@ -230,9 +196,6 @@ def main():
     print("Trainable parameters:",
           sum(p.numel() for p in trainable_parameters))
 
-    # --------------------------------------------------
-    # LOSS AND OPTIMIZER
-    # --------------------------------------------------
 
     class_weights = calculate_class_weights(
         train_df,
@@ -261,9 +224,6 @@ def main():
         patience=PATIENCE
     )
 
-    # --------------------------------------------------
-    # TRAINING LOOP
-    # --------------------------------------------------
 
     history = []
 
@@ -311,7 +271,6 @@ def main():
             "learning_rate": current_lr
         })
 
-        # Save best checkpoint based on validation loss.
         if val_loss < early_stopping.best_loss:
 
             early_stopping.best_loss = val_loss
@@ -343,16 +302,12 @@ def main():
             print("\nEarly stopping triggered.")
             break
 
-    # --------------------------------------------------
-    # SAVE HISTORY
-    # --------------------------------------------------
 
     history_df = pd.DataFrame(history)
 
     history_csv = OUTPUT_DIR / "training_history.csv"
     history_df.to_csv(history_csv, index=False)
 
-    # Loss plot
     plt.figure(figsize=(9, 5))
     plt.plot(history_df["epoch"], history_df["train_loss"],
              label="Training Loss")
@@ -367,7 +322,6 @@ def main():
     plt.savefig(OUTPUT_DIR / "loss_curve.png", dpi=300)
     plt.close()
 
-    # Accuracy plot
     plt.figure(figsize=(9, 5))
     plt.plot(history_df["epoch"], history_df["train_accuracy"],
              label="Training Accuracy")

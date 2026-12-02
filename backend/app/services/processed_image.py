@@ -10,7 +10,7 @@ from io import BytesIO
 from PIL import Image, ImageOps
 
 PREPROCESSING_VERSION = "1.0.0"
-IMAGE_SIZE = 224  # must equal inference_service.IMAGE_SIZE (checked by a test)
+IMAGE_SIZE = 224
 
 
 def render_model_input(image_bytes: bytes) -> tuple[bytes, dict]:

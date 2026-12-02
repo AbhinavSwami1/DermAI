@@ -84,7 +84,7 @@ def export_report(
     else:
         image_bytes = get_safe_image_bytes(image)
         gradcam_bytes = None
-        try:  # Grad-CAM is optional: report must not fail without it
+        try:
             from app.services.gradcam_service import generate_gradcam
             gradcam_bytes = generate_gradcam(image_bytes)
         except Exception:

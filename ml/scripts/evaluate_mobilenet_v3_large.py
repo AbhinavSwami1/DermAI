@@ -59,7 +59,6 @@ def main():
     device = get_device()
     print("Evaluation device:", device)
 
-    # Load validation split ONLY.
     df = pd.read_csv(SPLIT_DIR / "validation.csv")
 
     df["image_path"] = df["img_id"].apply(
@@ -90,7 +89,6 @@ def main():
         num_workers=0
     )
 
-    # Load model architecture.
     model = create_mobilenet_v3_large(pretrained=False)
 
     checkpoint = torch.load(
@@ -124,7 +122,6 @@ def main():
                 predictions.cpu().numpy().tolist()
             )
 
-    # Metrics
     accuracy = accuracy_score(
         all_labels, all_predictions
     )
@@ -189,7 +186,6 @@ def main():
         OUTPUT_DIR / "validation_classification_report.csv"
     )
 
-    # Confusion matrix
     cm = confusion_matrix(
         all_labels,
         all_predictions,
@@ -220,7 +216,6 @@ def main():
 
     plt.close()
 
-    # Save predictions for error analysis.
     results = df[["patient_id", "lesion_id", "img_id", "diagnostic"]].copy()
 
     results["true_label"] = [

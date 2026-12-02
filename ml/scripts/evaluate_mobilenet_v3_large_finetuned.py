@@ -18,9 +18,6 @@ from sklearn.metrics import (
     f1_score,
 )
 
-# --------------------------------------------------
-# PROJECT PATHS
-# --------------------------------------------------
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 ML_ROOT = PROJECT_ROOT / "ml"
@@ -64,10 +61,6 @@ CLASS_TO_IDX = {
 BATCH_SIZE = 16
 
 
-# --------------------------------------------------
-# DEVICE
-# --------------------------------------------------
-
 def get_device():
 
     if torch.backends.mps.is_available():
@@ -78,10 +71,6 @@ def get_device():
 
     return torch.device("cpu")
 
-
-# --------------------------------------------------
-# LOAD TEST DATASET ONLY
-# --------------------------------------------------
 
 def load_test_dataset():
 
@@ -151,10 +140,6 @@ def load_test_dataset():
     return df
 
 
-# --------------------------------------------------
-# LOAD CHECKPOINT
-# --------------------------------------------------
-
 def load_model(device):
 
     if not CHECKPOINT_PATH.is_file():
@@ -205,10 +190,6 @@ def load_model(device):
     return model, checkpoint
 
 
-# --------------------------------------------------
-# MAIN TEST EVALUATION
-# --------------------------------------------------
-
 def main():
 
     print("\n========================================")
@@ -224,7 +205,6 @@ def main():
 
     print("\nEvaluation device:", device)
 
-    # Load test split only.
     df = load_test_dataset()
 
     dataset = DermAIDataset(
@@ -239,16 +219,12 @@ def main():
         num_workers=0
     )
 
-    # Load selected checkpoint.
     model, checkpoint = load_model(device)
 
     all_labels = []
     all_predictions = []
     all_probabilities = []
 
-    # --------------------------------------------------
-    # INFERENCE
-    # --------------------------------------------------
 
     print("\nRunning test inference...")
 
@@ -283,9 +259,6 @@ def main():
                 f"Processed batch {batch_index + 1}/{len(loader)}"
             )
 
-    # --------------------------------------------------
-    # METRICS
-    # --------------------------------------------------
 
     accuracy = accuracy_score(
         all_labels,
@@ -347,9 +320,6 @@ def main():
     print(f"Macro F1:          {f1_macro:.4f}")
     print(f"Weighted F1:       {f1_weighted:.4f}")
 
-    # --------------------------------------------------
-    # CLASSIFICATION REPORT
-    # --------------------------------------------------
 
     report_dict = classification_report(
         all_labels,
@@ -378,9 +348,6 @@ def main():
         OUTPUT_DIR / "test_classification_report.csv"
     )
 
-    # --------------------------------------------------
-    # CONFUSION MATRIX
-    # --------------------------------------------------
 
     cm = confusion_matrix(
         all_labels,
@@ -423,9 +390,6 @@ def main():
 
     plt.close()
 
-    # --------------------------------------------------
-    # SAVE TEST PREDICTIONS
-    # --------------------------------------------------
 
     results = df[
         [
@@ -463,9 +427,6 @@ def main():
         index=False
     )
 
-    # --------------------------------------------------
-    # SAVE METADATA
-    # --------------------------------------------------
 
     metrics = {
         "experiment": "MobileNetV3-Large Fine-Tuned",
@@ -503,9 +464,6 @@ def main():
             indent=4
         )
 
-    # --------------------------------------------------
-    # FINAL SUMMARY
-    # --------------------------------------------------
 
     print("\n========================================")
     print("TEST EVALUATION COMPLETED")
