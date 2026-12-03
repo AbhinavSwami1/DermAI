@@ -1,7 +1,7 @@
 # DermAI - Docker Containerization and Deployment
 
 ## Status
-Dockerfiles and Compose configuration are written and the Compose file parses. **The images have not been built or run in the authoring environment (no Docker daemon).** Treat the build and the checks below as pending until executed and recorded in the table at the end.
+Built and run on macOS with Docker Desktop on 2026-12-01. The workflow was verified inside the containers; see the verification record at the end.
 
 ## Architecture
 | Service | Image | Port | Notes |

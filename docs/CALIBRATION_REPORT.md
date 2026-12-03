@@ -45,3 +45,6 @@ Of 98 predictions with a model score >= 0.8, 14 were incorrect (scores 0.81 to 0
 The uncalibrated reliability curve lies below the diagonal over most score ranges (overconfidence); temperature scaling (T = 1.135, fitted on validation) brings the mid and high bins close to the diagonal. Low-score bins remain below the diagonal after scaling, and bins at the extremes contain few images, so conclusions about them are weak. Model scores must not be presented as clinically validated probabilities.
 
 Reliability bin counts (test, uncalibrated): 2 / 35 / 76 / 91 / 72 / 86 / 53 / 45 images in the score bins 0.2-0.3 through 0.9-1.0. The lowest bin (2 images) is too small to interpret. In every other bin, observed accuracy is below the mean score, with the largest gaps in the 0.4-0.7 range. Of the 98 predictions scoring 0.8 or higher, 12 of 53 were wrong in the 0.8-0.9 bin and 2 of 45 in the 0.9-1.0 bin.
+
+## Reliability diagram
+![Reliability diagram](figures/reliability_diagram.png)

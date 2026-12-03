@@ -296,6 +296,6 @@ Medical disclaimer: DermAI is not a clinically validated diagnostic system. Its 
 | Authorisation beyond owner | Owners see their data; staff dashboards show aggregates only | Allow clinicians to open patient cases | Policy approval and consent design |
 | Data retention | Not defined | Deletion and retention periods for images, notes and reports | Ethics and privacy decision |
 | Notifications | Derived in the API, no read state | Email or SMS, read tracking | Delivery provider |
-| Public deployment | Docker Compose configured, not run | Cloud VM or container platform, HTTPS, secrets manager | Target host and budget |
+| Public deployment | Docker Compose verified locally, not deployed | Cloud VM or container platform, HTTPS, secrets manager | Target host and budget |
 | Evaluation validity | Single dataset, synthetic quality validation | External dataset, expert quality labels | Data access |
 

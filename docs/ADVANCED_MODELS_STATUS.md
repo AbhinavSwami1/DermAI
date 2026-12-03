@@ -56,3 +56,55 @@ The comparison with the deployed MobileNetV3-Large (test accuracy 57.39%) is not
 - Deployed in the application: MobileNetV3-Large fine-tuned. ViT-B/16 is about 20 times larger (85.8M versus 4.2M parameters) and slower per image; Grad-CAM, calibration, tests and Docker setup are built on MobileNetV3-Large, and Grad-CAM for a transformer needs a different implementation.
 - No claim of clinical reliability follows from these experiments.
 
+## Figures
+
+**efficientnet_b0**
+
+![efficientnet_b0__accuracy_curve.png](figures/training/efficientnet_b0__accuracy_curve.png)
+![efficientnet_b0__loss_curve.png](figures/training/efficientnet_b0__loss_curve.png)
+![efficientnet_b0__validation_confusion_matrix.png](figures/training/efficientnet_b0__validation_confusion_matrix.png)
+
+**experiment_convnext_tiny_lr1e-4**
+
+![experiment_convnext_tiny_lr1e-4__history.png](figures/training/experiment_convnext_tiny_lr1e-4__history.png)
+![experiment_convnext_tiny_lr1e-4__test_confusion_matrix.png](figures/training/experiment_convnext_tiny_lr1e-4__test_confusion_matrix.png)
+![experiment_convnext_tiny_lr1e-4__val_confusion_matrix.png](figures/training/experiment_convnext_tiny_lr1e-4__val_confusion_matrix.png)
+
+**experiment_mnv3_lr1e-3**
+
+![experiment_mnv3_lr1e-3__history.png](figures/training/experiment_mnv3_lr1e-3__history.png)
+![experiment_mnv3_lr1e-3__val_confusion_matrix.png](figures/training/experiment_mnv3_lr1e-3__val_confusion_matrix.png)
+
+**experiment_mnv3_lr1e-4**
+
+![experiment_mnv3_lr1e-4__history.png](figures/training/experiment_mnv3_lr1e-4__history.png)
+![experiment_mnv3_lr1e-4__val_confusion_matrix.png](figures/training/experiment_mnv3_lr1e-4__val_confusion_matrix.png)
+
+**experiment_mnv3_lr1e-5**
+
+![experiment_mnv3_lr1e-5__history.png](figures/training/experiment_mnv3_lr1e-5__history.png)
+![experiment_mnv3_lr1e-5__val_confusion_matrix.png](figures/training/experiment_mnv3_lr1e-5__val_confusion_matrix.png)
+
+**experiment_swin_t_lr1e-4**
+
+![experiment_swin_t_lr1e-4__history.png](figures/training/experiment_swin_t_lr1e-4__history.png)
+![experiment_swin_t_lr1e-4__val_confusion_matrix.png](figures/training/experiment_swin_t_lr1e-4__val_confusion_matrix.png)
+
+**experiment_vit_b16_lr1e-5**
+
+![experiment_vit_b16_lr1e-5__history.png](figures/training/experiment_vit_b16_lr1e-5__history.png)
+![experiment_vit_b16_lr1e-5__test_confusion_matrix.png](figures/training/experiment_vit_b16_lr1e-5__test_confusion_matrix.png)
+![experiment_vit_b16_lr1e-5__val_confusion_matrix.png](figures/training/experiment_vit_b16_lr1e-5__val_confusion_matrix.png)
+
+**mobilenet_v3_large**
+
+![mobilenet_v3_large__accuracy_curve.png](figures/training/mobilenet_v3_large__accuracy_curve.png)
+![mobilenet_v3_large__loss_curve.png](figures/training/mobilenet_v3_large__loss_curve.png)
+![mobilenet_v3_large__validation_confusion_matrix.png](figures/training/mobilenet_v3_large__validation_confusion_matrix.png)
+
+**mobilenet_v3_large_finetuned**
+
+![mobilenet_v3_large_finetuned__accuracy_curve.png](figures/training/mobilenet_v3_large_finetuned__accuracy_curve.png)
+![mobilenet_v3_large_finetuned__loss_curve.png](figures/training/mobilenet_v3_large_finetuned__loss_curve.png)
+![mobilenet_v3_large_finetuned__test_confusion_matrix.png](figures/training/mobilenet_v3_large_finetuned__test_confusion_matrix.png)
+![mobilenet_v3_large_finetuned__validation_confusion_matrix.png](figures/training/mobilenet_v3_large_finetuned__validation_confusion_matrix.png)

@@ -6,7 +6,7 @@ DermAI is an academic research prototype for skin-image analysis on PAD-UFES-20 
 | Area | Status |
 |---|---|
 | Landing page, register, login, token refresh, roles | Implemented, demonstrated |
-| Case creation, image upload, ownership checks | Implemented, demonstrated, 81 tests pass |
+| Case creation, image upload, ownership checks | Implemented, demonstrated |
 | Image quality assessment (blur, brightness, exposure) | Implemented, demonstrated; threshold validated on synthetic degradation (section 4) |
 | Preprocessing (224x224, ImageNet normalisation) | Implemented |
 | Classification (MobileNetV3-Large fine-tuned) with Top-3 and timestamp | Implemented, demonstrated |
@@ -16,7 +16,7 @@ DermAI is an academic research prototype for skin-image analysis on PAD-UFES-20 
 | Preprocessed model-input view (regenerated on demand, not stored) | Implemented |
 | Prediction history, individual records, comparison screen | Implemented, demonstrated |
 | PDF, CSV, JSON report export | Implemented, demonstrated |
-| Case notes, follow-up date, history date filter, notifications | Implemented, API tested; UI demonstration pending |
+| Case notes, follow-up date, history date filter, notifications | Implemented, demonstrated |
 | Clinician and administrator dashboards | Implemented (role-protected, real counts); demonstrated for the Patient role (access denied) and the Administrator role |
 | Docker configuration | Built and run; upload, prediction, history, export and persistence verified inside the containers (`docs/DOCKER_DEPLOYMENT.md`) |
 | Severity / risk classification | Not implemented: dataset has no severity labels (section 6) |
@@ -83,6 +83,8 @@ Not feasible with PAD-UFES-20: labels are disease names only, with no severity, 
 - Manual reference labelling for quality validation not done.
 - Responsive layout (tablet/mobile) not systematically checked.
 - Screenshots and a demonstration recording must be captured from the running application and attached separately.
+- Administrator dashboard has no platform health or prediction statistics; system activity is limited to analyses in the last 7 days.
+- Take photo has not been verified on a physical phone.
 - Not deployed to a public host; no HTTPS configured (Docker Compose verified locally only).
 
 

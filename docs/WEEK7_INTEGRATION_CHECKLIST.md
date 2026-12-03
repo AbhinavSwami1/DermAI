@@ -1,45 +1,41 @@
-# Week 7 - Integration Notes and Checklist
+# Integration Notes and Checklist
 
-## New backend endpoints (all require a Bearer token)
+## Endpoints added during integration (Bearer token required)
 | Method | Route | Purpose | Errors |
 |---|---|---|---|
 | GET | `/api/v1/reports/{prediction_id}?format=pdf\|json\|csv` | Export a saved analysis (owner only) | 401, 404, 422 |
 | GET | `/api/v1/images/{image_id}/file` | Original stored image (owner only) | 401, 404 |
-| GET | `/api/v1/insights/model-metrics` | Saved evaluation metrics from `ml/outputs` | 401 |
-| GET | `/api/v1/dashboard/clinician` | Aggregate counts (Dermatologist, Administrator) | 401, 403 |
-| GET | `/api/v1/dashboard/admin` | Users/usage counts (Administrator) | 401, 403 |
+| GET | `/api/v1/images/{image_id}/processed` and `/processed/info` | Model input (resized, before normalisation) and its description | 401, 404, 422 |
+| GET | `/api/v1/insights/model-info` | Deployed model version and classes | 401 |
+| GET | `/api/v1/insights/model-metrics` | Saved evaluation metrics (research and staff roles) | 401, 403 |
+| GET | `/api/v1/dashboard/clinician` \| `/research` \| `/admin` | Aggregate figures by role | 401, 403 |
+| GET | `/api/v1/admin/users` | User list with roles (administrator) | 401, 403 |
+| DELETE | `/api/v1/admin/users/{user_id}/roles/{role_name}` | Remove a role (administrator) | 400, 401, 403, 404 |
+| PATCH | `/api/v1/cases/{case_id}/notes` | Clinical notes (max 2000 characters) and follow-up date; owner only | 401, 404, 422 |
+| GET | `/api/v1/predictions/history?date_from=&date_to=` | UTC date filter, inclusive | 401, 422 |
+| GET | `/api/v1/notifications` | Alerts derived from the user's own records | 401 |
 
-Prediction responses and history items now include `top_predictions` (rank, class_name, score) computed from the stored model scores. The analysis timestamp is the stored `created_at`.
+Prediction responses include `top_predictions` (rank, class name, score). The analysis time is the stored `created_at`. Alembic migration `a7c4d9e2b6f1` adds `cases.clinical_notes` and `cases.follow_up_date`; run `alembic upgrade head`.
 
 ## Frontend
-Landing page, Register, Login, application (Root.tsx separates landing from authenticated app); report export buttons on result and history; Compare Analyses; Staff Dashboards; Research Insights loaded from the backend.
+Landing page, register, login, analysis screen with Choose image and Take photo, result with Top-3, model input and Grad-CAM, history with date filter and case notes, compare analyses, dashboards by role, users and roles, research insights. `Root.tsx` separates the landing page from the signed-in application.
 
-## Workflow verification (run and tick locally)
-- [ ] Landing -> Register -> Login -> app
-- [ ] Upload image -> quality check shown -> prediction + Top-3 -> Grad-CAM
-- [ ] Analysis appears in History; reopening shows saved record
-- [ ] PDF/CSV/JSON export opens and matches the record
-- [ ] Compare two analyses
-- [ ] Staff dashboards: 403 message for Patient role; data for Administrator
-
-## Added in round 2
-| Method | Route | Purpose |
-|---|---|---|
-| PATCH | `/api/v1/cases/{case_id}/notes` | Save clinical notes (max 2000 chars) and follow-up date; owner only (404 otherwise) |
-| GET | `/api/v1/predictions/history?date_from=&date_to=` | UTC date filter, inclusive; 422 if from > to |
-| GET | `/api/v1/notifications` | Alerts derived from the user's own records (low model score, image-quality review, follow-up due/upcoming); nothing is stored |
-
-Alembic migration `a7c4d9e2b6f1` adds `cases.clinical_notes` and `cases.follow_up_date`: run `alembic upgrade head`.
-
-## Known incomplete / blockers
-- Notifications have no read/unread state and no email/SMS delivery.
-- Advanced CNN/Transformer/ensemble and LR runs: scripts ready, not run (`docs/EXPERIMENT_RUNBOOK.md`).
-- Image-quality threshold validation and Grad-CAM observations: scripts ready, results not recorded (`docs/IMAGE_QUALITY_VALIDATION.md`, `ml/scripts/gradcam_observations.py`).
-- Dashboard home page still shows static dataset constants (`researchStats`, `conditions` in `App.tsx`) taken from the dataset audit; they should be moved to the backend.
-- Staff dashboards need a user with the Administrator/Dermatologist role (assign via roles API).
-- Calibration, advanced models, and LR experiments require local training data (see their docs).
-- DB-backed tests for notes, date filter and notifications are in `backend/tests/test_case_notes.py` (written; run `pytest` locally). Report/dashboard/insights endpoints have no DB-backed tests.
-- Screenshots and demo recording must be captured manually.
+## Workflow verification
+- [x] Landing, register, login, application
+- [x] Upload, quality check, prediction with Top-3, Grad-CAM
+- [x] Analysis appears in history; a saved record can be reopened
+- [x] PDF, CSV and JSON export match the record
+- [x] Compare two analyses
+- [x] Dashboards: access denied for the Patient role, data for the Administrator role
 
 ## Image quality behaviour (version 1.1.0)
-Possible blur gives a `WARNING` that the user must acknowledge (`acknowledge_quality_warning=true`); brightness and pixel-fraction flags still block prediction (`REVIEW_REQUIRED`). See `docs/IMAGE_QUALITY_VALIDATION.md`.
+Possible blur gives a `WARNING` that the user must acknowledge (`acknowledge_quality_warning=true`); brightness and pixel-fraction flags block prediction (`REVIEW_REQUIRED`). See `docs/IMAGE_QUALITY_VALIDATION.md`.
+
+## Known incomplete
+- Notifications have no read state and no email or SMS delivery.
+- The dashboard home shows the dataset class distribution and the model information panel as labelled static values.
+- The administrator dashboard has no platform health or prediction statistics.
+- Report export has no database-backed test; it is covered by formatting tests and manual export.
+- The manual reference comparison for image quality was not done.
+- Take photo has not been verified on a physical phone.
+- Responsive layout was not checked systematically.

@@ -1,6 +1,6 @@
 DermAI — Project Status
 
-Last updated: November 2026
+Last updated: December 2026
 Project type: Academic research prototype
 Selected model: Fine-tuned MobileNetV3-Large
 Model version: mobilenet_v3_large_finetuned_epoch9
@@ -303,6 +303,8 @@ The React frontend provides:
 * Prediction history.
 * Research performance dashboard.
 * Research-only disclaimer.
+* Report export (PDF, CSV, JSON), analysis comparison, case notes and notifications.
+* Role-based navigation, user and role management, and mobile photo capture.
 
 Frontend production build was successfully verified using:
 
@@ -316,9 +318,9 @@ PYTHONPATH="$PWD:$PWD/backend" pytest -q backend/tests/
 
 Result:
 
-73 passed, 0 failed.
+96 passed, 0 failed.
 
-Two non-blocking deprecation warnings were reported.
+Non-blocking deprecation warnings were reported.
 
 Frontend TypeScript checking and Vite production build also passed.
 
@@ -339,7 +341,7 @@ The DermAI research prototype includes a working frontend, FastAPI backend, Post
 
 The selected model has been evaluated on a held-out test partition of 460 images.
 
-The implementation has passed 73 backend automated tests, and the frontend production build has been verified.
+The implementation has passed 96 backend automated tests, and the frontend production build has been verified.
 
 Final status: Research prototype implemented; further model evaluation, external validation and production hardening remain necessary.
 
