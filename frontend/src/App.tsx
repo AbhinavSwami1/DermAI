@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import Login from "./components/Login";
 import PredictionHistory from "./components/PredictionHistory";
 import ReportActions from "./components/ReportActions";
@@ -7,6 +7,7 @@ import ProcessedImage from "./components/ProcessedImage";
 import CompareAnalyses from "./components/CompareAnalyses";
 import StaffDashboard from "./components/StaffDashboard";
 import UsersAdmin from "./components/UsersAdmin";
+import CameraCapture from "./components/CameraCapture";
 import ModelInsights from "./components/ModelInsights";
 
 import {
@@ -92,6 +93,8 @@ function App() {
 
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [pendingImageId, setPendingImageId] = useState<string | null>(null);
+  const [cameraOpen, setCameraOpen] = useState(false);
+  const cameraInputRef = useRef<HTMLInputElement>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [processing, setProcessing] = useState(false);
   const [uploadError, setUploadError] = useState("");
@@ -175,24 +178,16 @@ function App() {
     }
   }
 
-  function handleFileSelection(
-    event: React.ChangeEvent<HTMLInputElement>,
-  ) {
-    const file = event.target.files?.[0];
-
-    if (!file) return;
-
+  function selectImage(file: File) {
     setPendingImageId(null);
 
     if (!["image/jpeg", "image/png"].includes(file.type)) {
       setUploadError("Please select a JPG or PNG image.");
-      event.target.value = "";
       return;
     }
 
     if (file.size > 10 * 1024 * 1024) {
       setUploadError("Image size must not exceed 10 MB.");
-      event.target.value = "";
       return;
     }
 
@@ -201,14 +196,26 @@ function App() {
 
     setSelectedFile(file);
     setPreviewUrl(URL.createObjectURL(file));
-
     setPrediction(null);
-setGradcamUrl(null);
-setImageQuality(null);
-setUploadError("");
-setGradcamError("");
+    setGradcamUrl(null);
+    setImageQuality(null);
+    setUploadError("");
+    setGradcamError("");
+  }
 
+  function handleFileSelection(event: React.ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0];
+    if (file) selectImage(file);
     event.target.value = "";
+  }
+
+  function openCamera() {
+    const touchDevice = window.matchMedia("(pointer: coarse)").matches;
+    if (touchDevice || !navigator.mediaDevices?.getUserMedia) {
+      cameraInputRef.current?.click();
+      return;
+    }
+    setCameraOpen(true);
   }
 
   async function runPrediction(imageId: string, acknowledge: boolean) {
@@ -472,20 +479,30 @@ async function handleAnalyze() {
                         onChange={handleFileSelection}
                       />
                     </label>
-                      <label className="cursor-pointer rounded bg-white px-5 py-3 text-sm font-semibold text-cyan-700  transition hover:bg-cyan-100">
-                      Take photo
-
+                      <button type="button" disabled={processing} onClick={openCamera} className="cursor-pointer rounded bg-white px-5 py-3 text-sm font-semibold text-cyan-700  transition hover:bg-cyan-100">
+                        Take photo
+                      </button>
                       <input
+                        ref={cameraInputRef}
                         type="file"
-                        capture="environment"
                         accept="image/jpeg,image/png"
+                        capture="environment"
                         className="hidden"
-                        disabled={processing}
                         onChange={handleFileSelection}
                       />
-                    </label>
                     </div>
-                    <p className="mt-2 text-xs text-slate-500">On a phone, Take photo opens the camera.</p>
+                    {cameraOpen && (
+                      <div className="flex justify-center">
+                        <CameraCapture
+                          onCapture={(file) => {
+                            selectImage(file);
+                            setCameraOpen(false);
+                          }}
+                          onClose={() => setCameraOpen(false)}
+                        />
+                      </div>
+                    )}
+                    <p className="mt-2 text-xs text-slate-500">On a phone, Take photo opens the camera app. On a computer it opens the webcam here, after you allow camera access.</p>
 
                     {selectedFile && (
                       <button
